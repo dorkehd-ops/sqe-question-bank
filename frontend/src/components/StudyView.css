@@ -1,0 +1,229 @@
+.study-view {
+  padding: 2rem 0;
+  min-height: 100vh;
+}
+
+.study-header {
+  margin-bottom: 3rem;
+  animation: fade-in 200ms ease;
+}
+
+.progress-bar-container {
+  margin-bottom: 2rem;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: var(--bg-tertiary);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+  transition: width 600ms ease;
+  border-radius: 4px;
+}
+
+.progress-text {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.session-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: all 200ms ease;
+}
+
+.stat-item.correct {
+  border-color: var(--success);
+  background-color: rgba(34, 197, 94, 0.05);
+}
+
+.stat-item.incorrect {
+  border-color: var(--danger);
+  background-color: rgba(239, 68, 68, 0.05);
+}
+
+.stat-item.streak {
+  border-color: var(--warning);
+  background-color: rgba(245, 158, 11, 0.05);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.stat-value {
+  font-size: 1.875rem;
+  font-weight: 700;
+}
+
+.stat-item.correct .stat-value {
+  color: var(--success);
+}
+
+.stat-item.incorrect .stat-value {
+  color: var(--danger);
+}
+
+.stat-item.streak .stat-value {
+  color: var(--warning);
+}
+
+/* Loading State */
+.loading-state,
+.error-state,
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 1.5rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-state p,
+.error-state p,
+.empty-state p {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.error-state h2,
+.empty-state h2 {
+  margin: 0 0 0.5rem 0;
+}
+
+/* Session Complete */
+.session-complete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  margin-top: 3rem;
+}
+
+.complete-card {
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  color: white;
+  padding: 2rem;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
+  animation: fade-in 200ms ease;
+}
+
+.complete-card h3 {
+  margin: 0 0 2rem 0;
+  color: white;
+}
+
+.final-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.final-stats .stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.final-stats .label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.final-stats .value {
+  font-size: 1.875rem;
+  font-weight: 700;
+}
+
+.complete-card .btn {
+  background-color: white;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.complete-card .btn:hover {
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .study-view {
+    padding: 1rem 0;
+  }
+
+  .session-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stat-item {
+    padding: 0.75rem;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+
+  .final-stats {
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .final-stats .label {
+    font-size: 0.75rem;
+  }
+
+  .final-stats .value {
+    font-size: 1.5rem;
+  }
+
+  .complete-card {
+    padding: 1.5rem;
+  }
+}

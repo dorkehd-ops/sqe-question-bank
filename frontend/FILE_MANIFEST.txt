@@ -1,0 +1,302 @@
+SQE REVISION APP - FRONTEND FILE MANIFEST
+==========================================
+
+PROJECT STRUCTURE
+=================
+
+Frontend root: /sessions/charming-zen-heisenberg/sqe-app/frontend/
+
+Configuration Files:
+  - package.json       React 18, Vite 5, lucide-react, recharts dependencies
+  - vite.config.js     Vite config with /api proxy to localhost:8000
+  - index.html         HTML entry point with Inter font from Google Fonts
+  - README.md          Comprehensive documentation
+  - QUICKSTART.md      Quick start guide for developers
+
+Source Code (src/):
+  - main.jsx           React root mount point
+  - App.jsx            Main app component with routing and theme management
+  - App.css            Navigation bar and main layout styling
+  - api.js             Fetch wrapper for all API endpoints
+  - theme.css          Global styles, CSS variables, typography system
+
+Components (src/components/):
+
+  Dashboard Component:
+    - Dashboard.jsx    Hero section, stats grid, charts, weak topics
+    - Dashboard.css    All dashboard styling with animations
+
+  Study Component:
+    - StudyView.jsx    Session container with progress tracking
+    - StudyView.css    Session stats and progress bar styling
+
+  Question Card Component (Core):
+    - QuestionCard.jsx 3-state question UI (unanswered, answered, rated)
+    - QuestionCard.css Beautiful question styling with animations
+
+  Browse Component:
+    - BrowseView.jsx   Search, filter, expandable question list
+    - BrowseView.css   List and card styling
+
+  Import Component:
+    - ImportView.jsx   JSON import interface
+    - ImportView.css   Form and instruction styling
+
+TOTAL FILE COUNT: 19 files
+==========================
+
+ALL FILES CREATED:
+✓ package.json
+✓ vite.config.js
+✓ index.html
+✓ README.md
+✓ QUICKSTART.md
+✓ FILE_MANIFEST.txt
+
+✓ src/main.jsx
+✓ src/App.jsx
+✓ src/App.css
+✓ src/api.js
+✓ src/theme.css
+
+✓ src/components/Dashboard.jsx
+✓ src/components/Dashboard.css
+✓ src/components/StudyView.jsx
+✓ src/components/StudyView.css
+✓ src/components/QuestionCard.jsx
+✓ src/components/QuestionCard.css
+✓ src/components/BrowseView.jsx
+✓ src/components/BrowseView.css
+✓ src/components/ImportView.jsx
+✓ src/components/ImportView.css
+
+DESIGN HIGHLIGHTS
+=================
+
+Color Palette (Dark Mode):
+  - Background: #09090b (zinc-950)
+  - Cards: #18181b (zinc-900)
+  - Borders: #27272a (zinc-800)
+  - Text: #fafafa (zinc-50)
+  - Muted: #a1a1aa (zinc-400)
+  - Accent: #8b5cf6 (violet-500)
+  - Success: #22c55e (green-500)
+  - Danger: #ef4444 (red-500)
+  - Warning: #f59e0b (amber-500)
+  - Info: #3b82f6 (blue-500)
+
+Typography:
+  - Font: Inter (Google Fonts)
+  - Responsive sizing with CSS rem units
+  - Consistent line-height hierarchy
+
+Spacing:
+  - 8px base grid
+  - Gap utilities (gap-1 through gap-8)
+  - Padding/margin utilities (p-1 through p-8, m-1 through m-8)
+
+Interactions:
+  - 200ms smooth transitions on all interactive elements
+  - Subtle hover states with color/shadow changes
+  - Loading states with spinner animations
+  - Focus-visible outlines for accessibility
+
+COMPONENT DESCRIPTIONS
+======================
+
+Dashboard.jsx (320 lines)
+  - Hero section with personalized greeting and CTA
+  - 6-card stat grid (Total, Due Today, Learned, New, Accuracy, Streak)
+  - Quick action buttons for different study modes
+  - Topic breakdown bar chart (recharts)
+  - Daily activity line chart (recharts)
+  - Weak topics section with review buttons
+  - Loading skeleton screens
+  - Responsive grid layouts
+
+StudyView.jsx (120 lines)
+  - Session container for question review
+  - Progress bar with numerical indicator
+  - Session stats (correct/incorrect/streak)
+  - QuestionCard integration
+  - Session completion card with final stats
+  - Error handling and loading states
+
+QuestionCard.jsx (160 lines) - CORE COMPONENT
+  - 3-state question UI:
+    1. Unanswered: Option selection + reveal button
+    2. Answered: Result banner + explanation + rating buttons
+    3. Rated: Loading state
+  - Keyboard hints on options (1-5)
+  - Bookmark toggle button
+  - Smooth state transitions
+  - SM-2 quality rating (0, 2, 3, 5)
+  - Empty state when no questions
+
+BrowseView.jsx (135 lines)
+  - Full-text search across question text and tags
+  - Topic filter dropdown with count
+  - Bookmarked-only toggle
+  - Expandable accordion question list
+  - Inline bookmark buttons
+  - Full question display in expanded state
+  - Options with correct answer highlighted
+  - Explanation display
+
+ImportView.jsx (105 lines)
+  - Tabbed interface (currently JSON tab active)
+  - Large textarea for JSON paste
+  - Copy example button with feedback
+  - Import result card showing stats
+  - Error handling with clear messages
+  - Format guide with required/optional fields
+  - Code block example
+
+App.jsx (100 lines)
+  - Navigation bar with 4 main views
+  - Theme toggle (sun/moon icon)
+  - Keyboard shortcuts (D, S, B, I, T)
+  - Theme persistence to localStorage
+  - View management state
+  - Active nav item styling
+
+API Module (api.js - 60 lines)
+  - Centralized fetch wrapper
+  - All endpoints implemented:
+    * getDashboard()
+    * getQuestions(params)
+    * getQuestion(id)
+    * reviewQuestion(id, quality)
+    * toggleBookmark(id)
+    * getTags()
+    * getSources()
+    * importQuestions(questions)
+    * exportQuestions()
+
+STYLING APPROACH
+================
+
+Global Styles (theme.css):
+  - CSS custom properties for theming
+  - Dark mode by default with prefers-color-scheme media query
+  - Light mode toggle via .light-mode/.dark-mode classes
+  - Typography hierarchy (h1-h4, p)
+  - Card and button base styles
+  - Utility classes (flex, gap, padding, margins)
+  - Animation keyframes (fade-in, spin, pulse)
+  - Responsive scrollbar styling
+
+Component Styles:
+  - Scoped to each component file
+  - Follow BEM-like naming conventions
+  - Use CSS custom properties for consistency
+  - Mobile-first responsive design
+  - Smooth transitions and animations
+
+BROWSER SUPPORT
+===============
+  - Chrome/Edge (latest)
+  - Firefox (latest)
+  - Safari (latest)
+  - Mobile browsers (iOS Safari, Chrome Mobile)
+
+DEPENDENCIES
+============
+  - react: ^18.2.0
+  - react-dom: ^18.2.0
+  - lucide-react: ^0.263.1 (icons)
+  - recharts: ^2.10.3 (charts)
+  - vite: ^5.0.8 (dev)
+  - @vitejs/plugin-react: ^4.2.1 (dev)
+
+KEYBOARD SHORTCUTS
+==================
+  D - Dashboard view
+  S - Study view
+  B - Browse view
+  I - Import view
+  T - Toggle theme
+
+SETUP & RUN
+===========
+  1. npm install
+  2. npm run dev
+  3. Visit http://localhost:5173
+  4. Ensure backend running at http://localhost:8000
+
+BUILD
+=====
+  npm run build
+  npm run preview
+
+API PROXY
+=========
+  Vite proxy configured in vite.config.js:
+  /api → http://localhost:8000
+  
+  This allows frontend to call /api/* during development,
+  which proxies to the backend.
+
+RESPONSIVE DESIGN
+=================
+  Mobile First Approach:
+  - Base styles for mobile (< 768px)
+  - Tablet optimizations at 768px
+  - Desktop optimizations at 1200px+
+  
+  Key Breakpoints:
+  - @media (max-width: 768px) - Mobile/Tablet
+  - Max-width containers (1400px)
+  - CSS Grid with auto-fit/auto-fill for flexibility
+  - Flex layouts stack vertically on mobile
+
+ACCESSIBILITY
+==============
+  - Semantic HTML elements
+  - Focus-visible outlines on interactive elements
+  - ARIA labels on icons
+  - Proper color contrast ratios
+  - Keyboard navigation support
+  - Form labels associated with inputs
+  - Error messages clearly displayed
+
+PERFORMANCE OPTIMIZATIONS
+==========================
+  - Code splitting via Vite
+  - Lazy loading of routes (via view state)
+  - Optimized re-renders with React hooks
+  - CSS custom properties (no runtime overhead)
+  - Efficient chart rendering (recharts)
+  - Minimal animations (200ms)
+  - No unnecessary DOM elements
+
+TESTING CONSIDERATIONS
+======================
+  - Can test components in isolation
+  - API layer separated for easy mocking
+  - No external dependencies beyond essentials
+  - Clean, readable component code
+  - Testable patterns (hooks, state management)
+
+FUTURE ENHANCEMENTS
+===================
+  - Export questions to PDF
+  - Statistics dashboard with more metrics
+  - Dark mode variations (true black, etc.)
+  - Multi-language support
+  - Offline support with service workers
+  - Real-time sync with backend
+  - Custom flashcard grouping
+  - Spaced repetition algorithm visualization
+  - Study tips and AI recommendations
+
+NOTES
+=====
+  - No authentication required (assumes trusted environment)
+  - All state is client-side (no persistence)
+  - Charts render responsively
+  - All icons from lucide-react
+  - All fonts from Google Fonts (Inter)
+  - CSS-only dark mode (no JavaScript color switching)
+  - Mobile navigation optimized (icon labels hidden on small screens)
+  - All animations use GPU-accelerated properties
